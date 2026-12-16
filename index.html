@@ -1,1 +1,838 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>GymTrack Pro – Fitness Studio App</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2434;
+      --border: #273247;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --green-dark: #16a34a;
+      --green-glow: rgba(34, 197, 94, 0.22);
+      --orange: #f97316;
+      --orange-glow: rgba(249, 115, 22, 0.22);
+      --blue: #38bdf8;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 135px;
+      line-height: 1.4;
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .studio-timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.85rem;
+    }
+
+    .studio-timer-box span.time {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Navigation Tabs */
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 14px 4px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--green);
+      color: #052e16;
+      border-color: var(--green);
+      box-shadow: 0 0 14px var(--green-glow);
+    }
+
+    .tab-btn.special.active {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+      box-shadow: 0 0 14px var(--orange-glow);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 4px 0 4px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin: 0 0 14px;
+    }
+
+    /* Exercise / Cardio Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .card.running {
+      border-color: var(--green);
+      box-shadow: 0 0 18px var(--green-glow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(249, 115, 22, 0.16);
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .badge.location {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--blue);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ex-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+
+    .edit-pencil-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 3px 7px;
+      font-size: 0.82rem;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .edit-pencil-btn:active {
+      transform: scale(0.95);
+    }
+
+    .edit-box {
+      background: #0d131d;
+      border: 1px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 8px 0 10px;
+    }
+
+    .edit-box label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .edit-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .ex-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .ex-time-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Photo Area */
+    .photo-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 66px;
+    }
+
+    .photo-preview-wrap {
+      position: relative;
+      margin: 8px 0 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #080b11;
+    }
+
+    .photo-preview-wrap img {
+      width: 100%;
+      max-height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-remove-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(11, 15, 23, 0.85);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* Timer Box inside Card */
+    .timer-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+
+    .timer-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .timestamp-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--blue);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 0 10px;
+    }
+
+    .big-clock {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    .adjust-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #0d131d;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 100%;
+      transition: width 0.3s linear;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-start {
+      flex: 1;
+      min-width: 96px;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-start:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-stop {
+      flex: 1;
+      min-width: 96px;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-stop:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary.stop {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Weight & Progression Controls */
+    .weight-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 8px 0;
+    }
+
+    .weight-display {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .weight-display strong {
+      color: var(--green);
+      font-size: 1.05rem;
+    }
+
+    .step-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .chip-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.boost {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--green);
+    }
+
+    .chip-btn.orange {
+      background: rgba(249, 115, 22, 0.16);
+      border-color: rgba(249, 115, 22, 0.45);
+      color: var(--orange);
+    }
+
+    /* Individual Sets List */
+    .sets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .set-row.done {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    .set-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .set-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: transparent;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .set-row.done .set-check {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    .set-info {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .set-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .set-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .note-input {
+      width: 100%;
+      margin-top: 10px;
+      background: #0d131d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+    }
+
+    .note-input::placeholder {
+      color: #64748b;
+    }
+
+    /* Sticky Bottom Rest Timer */
+    .rest-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(15, 21, 32, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rest-left {
+      display: flex;
+      flex-direction: column;
+      min-width: 78px;
+    }
+
+    .rest-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .rest-clock {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--orange);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rest-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .rest-controls::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rest-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .rest-pill.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+
+    .rest-pill.auto-on {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Summary & History Tables / Forms */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-box .val {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-row input, .form-row select {
+      flex: 1;
+      min-width: 110px;
+      background: #0d131d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.86rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      z-index: 90;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="top-header">
+    <div class="header-row">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>GymTrack Pro</span>
+      </div>
+      <div class="studio-timer-box">
+        <span>Studio:</span>
+        <span id="studioClock" class="time">00:00:00</span>
+        <button id="studioToggleBtn" class="icon-btn" onclick="toggleStudioTimer()">Start</button>
+        <button class="icon-btn" onclick="resetStudioTimer()" title="Studio-Zeit zurücksetzen">↺</button>
+      </div>
+    </div>
+
+    <nav class="tabs-scroll" id="tabsNav"></nav>
+  </header>
+
+  <main class="container" id="appContent"></main>
+
+  <!-- Sticky Bottom Rest Timer -->
+  <div class="rest-bar">
+    <div class="rest-left">
+      <span class="rest-tag">PAUSE</span>
+      <span id="restClock" class="rest-clock">01:30</span>
+    </div>
+    <div class="rest-controls">
+      <button class="rest-pill" id="preset60" onclick="setRestPreset(60)">60s</button>
+      <button class="rest-pill active" id="preset90" onclick="setRestPreset(90)">90s</button>
+      <button class="rest-pill" id="preset120" onclick="setRestPreset(120)">2m</button>
+      <button class="rest-pill" onclick="addRestSeconds(15)">+15s</button>
+      <button class="rest-pill auto-on" id="autoRestBtn" onclick="toggleAutoRest()">Auto AN</button>
+      <button class="rest-pill" id="restStartBtn" onclick="toggleRestTimer()">Start</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'gymtrack_pro_v2_data';
+    const LAST_WORKOUT_BACKUP_KEY = 'gymtrack_pro_last_workout_backup';
+
+    const DEFAULT_EXERCISES = [
+      // Kardio
+      { id: 'c1', group: 'Kardio', name: 'Treppensteiger', location: '', targetMinutes: 30, note: '' },
+      { id: 'c2', group: 'Kardio', name: 'Crosstrainer', location: '', targetMinutes: 30, note: '' },
+      { id: 'c3', group: 'Kardio', name: 'Laufband gehen mit Steigung', location: '', targetMinutes: 30, note: '' },
+
+      // Brust
+      { id: 'b1', group: 'Brust', name: 'Chest Hoist breit', location: '', sets: 4, reps: '10', weight: 57, step: 5 },
+      { id: 'b2', group: 'Brust', name: 'Chest Hoist schmal', location: '', sets: 4, reps: '10', weight: 20, step: 2.5 },
+      { id: 'b3', group: 'Brust', name: 'Butterfly', location: '', sets: 4, reps: '10', weight: 45, altWeight: '45/48', step: 5 },
+      { id: 'b4', group: 'Brust', name: 'Butterfly Hoist', location: '', sets: 4, reps: '10', weight: 48, step: 9 },
+      { id: 'b5', group: 'Brust', name: 'Wide Chest Press', location: '', sets: 4, reps: '10', weight: 30, step: 5 },
+      { id: 'b6', group: 'Brust', name: 'Incline Chest Press', location: '', sets: 4, reps: '10', weight: 20, step: 5 },
+      { id: 'b7', group: 'Brust', name: 'Chest Press', location: '', sets: 4, reps: '10', weight: 30, step: 5 },
+      { id: 'b8', group: 'Brust', name: 'Chest Press schmal EG', location: 'EG', sets: 4, reps: '10', weight: 45, step: 5 },
+
+      // Schultern
+      { id: 's1', group: 'Schultern', name: 'Schulter ziehen Kurzhanteln', location: '', sets: 4, reps: '10', weight: 20, step: 2.5 },
+      { id: 's2', group: 'Schultern', name: 'Schulter Seitheben OG', location: 'OG', sets: 4, reps: '10', weight: 20, step: 2.5 },
+      { id: 's3', group: 'Schultern', name: 'Schulter Presse', location: '', sets: 4, reps: '10', weight: 15, step: 5 },
+      { id: 's4', group: 'Schultern', name: 'Low Row', location: '', sets: 4, reps: '10', weight: 30, step: 5 },
+      { id: 's5', group: 'Schultern', name: 'Schulter Kabelzug', location: 'EG', sets: 4, reps: '10', weight: 45, step: 5 },
+
+      // Rücken
+      { id: 'r1', group: 'Rücken', name: 'Back Extensions', location: 'OG links Vorne', sets: 4, reps: '10', weight: 45, step: 12.5 },
+      { id: 'r2', group: 'Rücken', name: 'Hip Thrust', location: 'OG links Mitte', sets: 4, reps: '10', weight: 35, step: 5 },
 
